@@ -1,12 +1,14 @@
 # VAPT Automation Tool
 
-A small, safe Python tool that runs an **Nmap service/version scan** against a single authorized host, **parses** the XML output, and generates a clean **Markdown report** in `reports/`. Built to remove repetitive work from my lab VAPT workflow.
+Every lab engagement I did started the same way: run Nmap, copy the open ports and versions into a notes file, reformat them into a table for the report. After doing that by hand enough times, I wrote this.
+
+It runs an **Nmap service/version scan** against one host you're authorized to test, **parses** the XML, flags services worth a closer look, and writes a tidy **Markdown report** into `reports/`, ready to paste into a write-up.
 
 > ⚠️ **Ethical use only.** Scan only systems you own or are explicitly authorized in writing to test. See [ethical-use.md](ethical-use.md).
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![Deps](https://img.shields.io/badge/Runtime%20deps-stdlib%20only-green) ![Tests](https://img.shields.io/badge/tests-unittest-brightgreen) ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-## Features
+## What it does
 
 - Validates the target is **one** IP address or hostname (blocks ranges and command injection)
 - Runs `nmap -sT -sV` with safe defaults (no exploit/brute-force scripts, no `-T5`)
@@ -93,7 +95,7 @@ Generated from the synthetic test fixture (`192.0.2.10` is an RFC 5737 documenta
 | 445/tcp | Info | Version not identified; verify manually. |
 ```
 
-Screenshot placeholder: `[ADD docs/screenshot-cli-run.png — terminal run against your lab VM with IP blurred]`
+<!-- TODO: add docs/screenshot-cli-run.png (a run against your lab VM, IP blurred) and embed it here -->
 
 ## Running Tests
 
@@ -115,7 +117,7 @@ Tests cover target validation (including injection attempts), command building s
 - No CVE lookup; service versions must be checked against advisories manually.
 - Requires Nmap installed locally; `-sV` accuracy depends on Nmap's fingerprint database.
 
-## Roadmap
+## Ideas for next versions
 
 - [ ] Optional HTTP security-header check for web ports
 - [ ] CSV/JSON export for findings registers
