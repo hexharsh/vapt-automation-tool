@@ -1,0 +1,5 @@
+# Runtime: Python 3.9+ standard library only (no third-party runtime packages).
+# External dependency: Nmap must be installed separately (https://nmap.org/download).
+
+# Development / testing (optional; the suite also runs with the built-in unittest)
+pytest>=7.0

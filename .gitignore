@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Generated reports may contain real scan data: keep them out of git
+reports/*
+!reports/.gitkeep
+*.xml
+!tests/fixtures/*.xml
+
+# Secrets and local config
+.env
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
